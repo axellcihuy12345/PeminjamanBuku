@@ -18,9 +18,8 @@ return new class extends Migration
             $table->date('tanggal_pinjam');
             $table->date('tanggal_kembali');
             $table->date('tanggal_pengembalian')->nullable();
-            $table->enum('status', ['dipinjam', 'dikembalikan']);
+            $table->enum('status', ['menunggu','dipinjam','menunggu_konfirmasi','dikembalikan']);
             $table->timestamps();
-
         });
     }
 

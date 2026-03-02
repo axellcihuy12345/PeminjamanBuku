@@ -99,6 +99,11 @@
         <p>Data Anggota</p>
     </a>
 </li>
+
+<a href="{{ route('admin.laporan') }}"
+   class="block px-4 py-2 rounded hover:bg-blue-100">
+    Laporan
+</a>
 </ul>
             </nav>
 

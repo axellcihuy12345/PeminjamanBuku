@@ -11,7 +11,9 @@
 <div class="card">
     <div class="card-body">
 
-        <form action="{{ route('books.update', $book->id) }}" method="POST">
+        <form action="{{ route('books.update', $book->id) }}" 
+            method="POST" 
+            enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
@@ -34,6 +36,21 @@
                        value="{{ $book->judul }}"
                        class="form-control"
                        required>
+            </div>
+
+            <div class="form-group">
+                <label>Gambar</label>
+
+                @if($book->gambar)
+                    <div class="mb-2">
+                        <img src="{{ asset('storage/'.$book->gambar) }}" 
+                            width="100">
+                    </div>
+                @endif
+
+                <input type="file"
+                    name="gambar"
+                    class="form-control">
             </div>
 
             <div class="form-group">

@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Loan extends Model
 {
+    protected $fillable = [
+    'member_id',
+    'book_id',
+    'tanggal_pinjam',
+    'tanggal_kembali',
+    'tanggal_pengembalian',
+    'status'
+    ];
+    
     public function member()
     {
         return $this->belongsTo(Member::class);

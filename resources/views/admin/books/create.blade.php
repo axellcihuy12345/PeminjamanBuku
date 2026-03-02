@@ -11,7 +11,17 @@
 <div class="card">
     <div class="card-body">
 
-        <form action="{{ route('books.store') }}" method="POST">
+    @if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
+        <form action="{{ route('books.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <div class="form-group">
@@ -28,6 +38,11 @@
             <div class="form-group">
                 <label>Judul</label>
                 <input type="text" name="judul" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label>Gambar</label>
+                <input type="file" name="gambar" class="form-control" required>
             </div>
 
             <div class="form-group">

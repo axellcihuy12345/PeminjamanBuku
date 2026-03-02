@@ -28,6 +28,7 @@
                     <th>No</th>
                     <th>Kategori</th>
                     <th>Judul</th>
+                    <th>Gambar</th>
                     <th>Penulis</th>
                     <th>Penerbit</th>
                     <th>Tahun</th>
@@ -41,6 +42,15 @@
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $book->category->nama_kategori }}</td>
                     <td>{{ $book->judul }}</td>
+                    <td>
+                        @if($book->gambar)
+                            <img src="{{ asset('storage/'.$book->gambar) }}" 
+                            width="80" 
+                            style="border-radius:5px;">
+                                @else
+                            -
+                        @endif
+                    </td>
                     <td>{{ $book->penulis }}</td>
                     <td>{{ $book->penerbit }}</td>
                     <td>{{ $book->tahun_terbit }}</td>

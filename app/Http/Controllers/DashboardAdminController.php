@@ -17,6 +17,7 @@ class DashboardAdminController extends Controller
         $totalPeminjaman = Loan::count();
         $totalDipinjam = Loan::where('status', 'dipinjam')->count();
         $totalKembali = Loan::where('status', 'kembali')->count();
+        $totalMenunggu = Loan::whereIn('status', ['menunggu','menunggu_konfirmasi'])->count();
 
         $recentLoans = Loan::latest()->take(5)->get();
 
@@ -27,6 +28,7 @@ class DashboardAdminController extends Controller
             'totalPeminjaman',
             'totalDipinjam',
             'totalKembali',
+            'totalMenunggu',
             'recentLoans'
         ));
     }

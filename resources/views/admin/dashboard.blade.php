@@ -4,47 +4,86 @@
 
 @section('content')
 
-<h2 class="text-2xl font-bold mb-6">Dashboard Admin</h2>
+<h2 class="mb-4 text-gray-800 font-bold text-2xl">Dashboard Admin</h2>
 
-<div class="grid md:grid-cols-4 gap-6">
+<div class="row">
 
-    <div class="bg-white p-6 rounded-2xl border hover:shadow-md transition">
-        <p class="text-gray-500 text-sm">Total Buku</p>
-        <h3 class="text-3xl font-bold mt-2 text-blue-600">
-            {{ $totalBuku ?? 0 }}
-        </h3>
+    <!-- Total Buku -->
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-info shadow">
+            <div class="inner">
+                <h3>{{ $totalBuku ?? 0 }}</h3>
+                <p>Total Buku</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-book"></i>
+            </div>
+            <a href="{{ route('books.index') }}" class="small-box-footer">
+                Detail <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
     </div>
 
-    <div class="bg-white p-6 rounded-2xl border hover:shadow-md transition">
-        <p class="text-gray-500 text-sm">Total Anggota</p>
-        <h3 class="text-3xl font-bold mt-2 text-green-600">
-            {{ $totalAnggota ?? 0 }}
-        </h3>
+    <!-- Total Anggota -->
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-success shadow">
+            <div class="inner">
+                <h3>{{ $totalMember ?? 0 }}</h3>
+                <p>Total Anggota</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <a href="{{ route('members.index') }}" class="small-box-footer">
+                Detail <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
     </div>
 
-    <div class="bg-white p-6 rounded-2xl border hover:shadow-md transition">
-        <p class="text-gray-500 text-sm">Total Peminjaman</p>
-        <h3 class="text-3xl font-bold mt-2 text-yellow-600">
-            {{ $totalPeminjaman ?? 0 }}
-        </h3>
+    <!-- Total Peminjaman -->
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-warning shadow">
+            <div class="inner">
+                <h3>{{ $totalPeminjaman ?? 0 }}</h3>
+                <p>Total Peminjaman</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-hand-holding-book"></i>
+            </div>
+            <a href="{{ route('admin.laporan') }}" class="small-box-footer">
+                Detail <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
     </div>
 
-    <div class="bg-white p-6 rounded-2xl border hover:shadow-md transition">
-        <p class="text-gray-500 text-sm">Menunggu ACC</p>
-        <h3 class="text-3xl font-bold mt-2 text-red-600">
-            {{ $totalMenunggu ?? 0 }}
-        </h3>
+    <!-- Menunggu Persetujuan -->
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-danger shadow">
+            <div class="inner">
+                <h3>{{ $totalMenunggu ?? 0 }}</h3>
+                <p>Menunggu Persetujuan</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <a href="{{ route('admin.laporan') }}" class="small-box-footer">
+                Detail <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
     </div>
 
 </div>
 
-<div class="mt-8 bg-white p-6 rounded-2xl border">
-    <h4 class="font-semibold text-lg mb-2">
-        Selamat Datang, {{ auth()->user()->username }} 👋
-    </h4>
-    <p class="text-gray-500 text-sm">
-        Sistem Manajemen Perpustakaan berbasis Laravel.
-    </p>
+<!-- Welcome Section -->
+<div class="card shadow mt-4">
+    <div class="card-body d-flex justify-content-between align-items-center">
+        <div>
+            <h5 class="card-title">Selamat Datang, {{ auth()->user()->username }} 👋</h5>
+            <p class="card-text text-muted">
+                Sistem Peminjaman Buku .
+            </p>
+        </div>
+    </div>
 </div>
 
 @endsection

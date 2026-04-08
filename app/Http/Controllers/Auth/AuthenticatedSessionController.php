@@ -35,8 +35,6 @@ class AuthenticatedSessionController extends Controller
     return redirect()->route('member.dashboard');
 }
 
-
-
     /**
      * Destroy an authenticated session.
      */

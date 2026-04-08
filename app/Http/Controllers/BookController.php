@@ -118,9 +118,21 @@ class BookController extends Controller
                 ->with('success','Buku berhasil dihapus');
     }
 
-    public function listForSiswa()
+    public function listForSiswa(Request $request)
 {
-    $books = Book::all();
-    return view('siswa.buku.index', compact('books'));
+    $query = Book::with('category');
+
+    if ($request->search) {
+        $query->where('judul','like','%'.$request->search.'%');
+    }
+
+    if ($request->kategori) {
+        $query->where('category_id',$request->kategori);
+    }
+
+    $books = $query->get();
+    $categories = Category::all();
+
+    return view('siswa.buku.index', compact('books','categories'));
 }
 }

@@ -7,6 +7,10 @@
         <h3 class="card-title">Data Anggota</h3>
     </div>
 
+    <a href="{{ route('members.create') }}" class="btn btn-primary btn-sm">
+        Tambah Anggota
+    </a>
+
     <div class="card-body">
         @if(session('success'))
             <div class="alert alert-success">
@@ -40,6 +44,10 @@
                         </span>
                     </td>
                     <td>
+                         <a href="{{ route('members.edit',$member->id) }}" 
+       class="btn btn-warning btn-sm">
+        Edit
+    </a>
                         <form action="{{ route('members.destroy',$member->id) }}" method="POST">
                             @csrf
                             @method('DELETE')

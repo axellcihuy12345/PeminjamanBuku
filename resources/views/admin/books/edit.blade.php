@@ -43,8 +43,8 @@
 
                 @if($book->gambar)
                     <div class="mb-2">
-                        <img src="{{ asset('storage/'.$book->gambar) }}" 
-                            width="100">
+                        <img src="{{ asset('storage/'.$book->gambar) }}"
+                    style="width:60px;height:90px;object-fit:cover;border-radius:5px;">
                     </div>
                 @endif
 

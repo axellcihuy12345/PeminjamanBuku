@@ -1,95 +1,101 @@
 @extends('layouts.admin')
 
+@section('title', 'Laporan Peminjaman')
+
 @section('content')
 
-<h2 class="text-2xl font-bold mb-6">Laporan Peminjaman</h2>
+<h2 class="text-2xl font-bold mb-4">Laporan Peminjaman</h2>
 
-<div class="grid grid-cols-2 gap-6 mb-6">
-    <div class="bg-white p-6 shadow rounded">
-        <h3>Total Dipinjam</h3>
-        <p class="text-3xl font-bold text-yellow-600">
-            {{ $totalDipinjam }}
-        </p>
-    </div>
-
-    <div class="bg-white p-6 shadow rounded">
-        <h3>Total Dikembalikan</h3>
-        <p class="text-3xl font-bold text-green-600">
-            {{ $totalDikembalikan }}
-        </p>
-    </div>
+@if(session('success'))
+<div class="alert alert-success">
+    {{ session('success') }}
 </div>
+@endif
 
-<canvas id="loanChart" height="100"></canvas>
+<a href="{{ route('loan.create') }}" class="btn btn-primary mb-3">
+    Tambah Transaksi
+</a>
 
-<table class="w-full bg-white shadow rounded mt-6">
+<div class="card    p-3 shadow-sm">
+<table class="table table-bordered table-hover">
     <thead>
-        <tr class="border-b">
-            <th class="p-3 text-left">Member</th>
-            <th class="p-3 text-left">Buku</th>
-            <th class="p-3 text-left">Tanggal Pinjam</th>
-            <th class="p-3 text-left">Status</th>
-            <th class="p-3 text-left">aksi</th>
+        <tr>
+            <th>Member</th>
+            <th>Buku</th>
+            <th>Tanggal Pinjam</th>
+            <th>Tanggal Kembali</th>
+            <th>Tanggal Pengembalian</th>
+            <th>Status</th>
+            <th width="220">Aksi</th>
         </tr>
     </thead>
+
     <tbody>
-@foreach($loans as $loan)
-    <tr class="border-b">
-        <td class="p-3">{{ $loan->member->user_id ?? '-' }}</td>
-        <td class="p-3">{{ $loan->book->judul }}</td>
-        <td class="p-3">{{ $loan->tanggal_pinjam }}</td>
+        @foreach($loans as $loan)
+        <tr>
 
-        <td class="p-3">
-            {{ $loan->status }}
-        </td>
+            <td>{{ $loan->member->user->nama ?? '-' }}</td>
+            <td>{{ $loan->book->judul }}</td>
+            <td>{{ $loan->tanggal_pinjam }}</td>
+            <td>{{ $loan->tanggal_kembali }}</td>
+            <td>{{ $loan->tanggal_pengembalian }}</td>
+            
+            <td>
+                <span class="badge
+                    @if($loan->status == 'menunggu') bg-warning
+                    @elseif($loan->status == 'dipinjam') bg-info
+                    @elseif($loan->status == 'dikembalikan') bg-success
+                    @elseif($loan->status == 'menunggu_konfirmasi') bg-primary
+                    @endif
+                ">
+                    {{ $loan->status }}
+                </span>
+            </td>
 
-        <td class="p-3">
+            <td>
 
-            {{-- ACC Pinjam --}}
-            @if($loan->status == 'menunggu')
-                <form action="{{ route('loan.approve', $loan->id) }}" method="POST">
+                {{-- ACC PINJAM --}}
+                @if($loan->status == 'menunggu')
+                <form action="{{ route('loan.approve',$loan->id) }}" method="POST" class="d-inline">
                     @csrf
                     @method('PATCH')
-                    <button class="bg-green-500 text-white px-3 py-1 rounded">
+                    <button class="btn btn-success btn-sm">
                         ACC Pinjam
                     </button>
                 </form>
-            @endif
+                @endif
 
-            {{-- ACC Kembali --}}
-            @if($loan->status == 'menunggu_konfirmasi')
-                <form action="{{ route('loan.approveReturn', $loan->id) }}" method="POST">
+
+                {{-- ACC KEMBALI --}}
+                @if($loan->status == 'menunggu_konfirmasi')
+                <form action="{{ route('loan.approveReturn',$loan->id) }}" method="POST" class="d-inline">
                     @csrf
                     @method('PATCH')
-                    <button class="bg-blue-500 text-white px-3 py-1 rounded">
+                    <button class="btn btn-primary btn-sm">
                         ACC Kembali
                     </button>
                 </form>
-            @endif
+                @endif
 
-        </td>
-    </tr>
-@endforeach
-</tbody>
+
+                <a href="{{ route('loan.edit',$loan->id) }}" class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <form action="{{ route('loan.destroy',$loan->id) }}" method="POST" class="d-inline">
+                    @csrf
+                    @method('DELETE')
+                    <button class="btn btn-danger btn-sm">
+                        Hapus
+                    </button>
+                </form>
+
+            </td>
+
+        </tr>
+        @endforeach
+    </tbody>
 </table>
+</div>
 
-@endsection
-
-@section('scripts')
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-const ctx = document.getElementById('loanChart');
-
-new Chart(ctx, {
-    type: 'bar',
-    data: {
-        labels: {!! json_encode($statistik->pluck('bulan')) !!},
-        datasets: [{
-            label: 'Jumlah Peminjaman per Bulan',
-            data: {!! json_encode($statistik->pluck('total')) !!},
-            borderWidth: 1
-        }]
-    }
-});
-</script>
 @endsection

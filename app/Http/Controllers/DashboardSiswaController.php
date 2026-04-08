@@ -19,11 +19,11 @@ class DashboardSiswaController extends Controller
                         ->count();
 
     $totalDikembalikan = Loan::where('member_id', $member->id)
-                            ->where('status', 'kembali')
+                            ->where('status', 'dikembalikan')
                             ->count();
 
     $totalMenunggu = Loan::where('member_id', $member->id)
-                        ->where('status', 'menunggu')
+                        ->whereIn('status', ['menunggu','menunggu_konfirmasi'])
                         ->count();
 
     return view('siswa.dashboard', compact(

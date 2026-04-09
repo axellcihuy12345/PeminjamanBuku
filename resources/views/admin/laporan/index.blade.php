@@ -17,8 +17,9 @@
 </a>
 
 <div class="card    p-3 shadow-sm">
-<table class="table table-bordered table-hover">
-    <thead>
+<table class="table table-hover align-middle table-borderless">
+
+    <thead class="bg-light">
         <tr>
             <th>Member</th>
             <th>Buku</th>

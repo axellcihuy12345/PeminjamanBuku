@@ -13,7 +13,7 @@
 @endif
 
 
-<div class="card p-3">
+<div class="card shadow-sm border-0">
 
     {{-- Header --}}
     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -36,9 +36,9 @@
 
 
     {{-- Table --}}
-    <table class="table table-hover table-bordered align-middle">
+    <table class="table table-hover align-middle table-borderless">
 
-        <thead class="thead-light">
+        <thead class="bg-light">
             <tr>
                 <th>No</th>
                 <th>Gambar</th>

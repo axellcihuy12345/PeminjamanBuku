@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="card">
+<div class="card shadow-sm border-0"">
     <div class="card-header">
         <h3 class="card-title">Data Anggota</h3>
     </div>
@@ -18,8 +18,9 @@
             </div>
         @endif
 
-        <table class="table table-bordered table-striped">
-            <thead>
+        <table class="table table-hover align-middle table-borderless">
+
+            <thead class="bg-light">
                 <tr>
                     <th>NIS</th>
                     <th>Nama</th>

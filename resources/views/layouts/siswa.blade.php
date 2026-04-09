@@ -4,98 +4,80 @@
     <title>@yield('title') - Perpustakaan</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
-<body class="bg-gray-100">
 
-<!-- SIDEBAR -->
-<aside class="fixed left-0 top-0 w-64 h-screen bg-indigo-700 text-white flex flex-col z-20">
 
-    <div class="p-6 text-xl font-bold border-b border-indigo-600">
-        📚 Perpustakaan
-    </div>
+<body>
 
-    <nav class="p-4 space-y-2 text-sm flex-1">
+<div class="d-flex">
 
-        <a href="{{ route('member.dashboard') }}"
-        class="block px-4 py-2 rounded-lg transition
-        {{ request()->routeIs('member.dashboard') ? 'bg-white text-indigo-700 font-semibold' : 'hover:bg-indigo-600' }}">
+    <div class="bg-dark text-white p-3" style="width: 250px; min-height:100vh;">
+
+    <h4 class="mb-4">📚 Perpustakaan</h4>
+
+    <a href="{{ route('member.dashboard') }}"
+       class="d-block text-white text-decoration-none p-2 rounded mb-2">
         🏠 Dashboard
-        </a>
+    </a>
 
-        <a href="{{ route('siswa.buku') }}"
-        class="block px-4 py-2 rounded-lg transition
-        {{ request()->routeIs('siswa.buku') ? 'bg-white text-indigo-700 font-semibold' : 'hover:bg-indigo-600' }}">
+    <a href="{{ route('siswa.buku') }}"
+       class="d-block text-white text-decoration-none p-2 rounded mb-2">
         📖 Daftar Buku
-        </a>
+    </a>
 
-        <a href="{{ route('loans.index') }}"
-        class="block px-4 py-2 rounded-lg transition
-        {{ request()->routeIs('loans.index') ? 'bg-white text-indigo-700 font-semibold' : 'hover:bg-indigo-600' }}">
+    <a href="{{ route('loans.index') }}"
+       class="d-block text-white text-decoration-none p-2 rounded mb-2">
         📚 Buku Saya
-        </a>
+    </a>
 
-    </nav>
+    <form method="POST" action="{{ route('logout') }}" class="mt-3">
+    @csrf
+    <button class="btn btn-danger w-100">
+        Logout
+    </button>
+</form>
 
-    <div class="p-4 border-t border-indigo-600">
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button class="w-full bg-red-500 hover:bg-red-600 py-2 rounded-lg text-sm transition">
-                Logout
-            </button>
-        </form>
+</div>
+
+    <!-- MAIN -->
+    <div class="flex-grow-1">
+
+        <!-- NAVBAR -->
+        <div class="bg-light p-3 d-flex justify-content-between align-items-center border-bottom">
+            <h5 class="mb-0">@yield('title')</h5>
+
+            <div class="text-end">
+                <strong>{{ auth()->user()->username }}</strong><br>
+                <small>{{ auth()->user()->nama }}</small>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="p-4">
+
+            @if(session('success'))
+                <div class="alert alert-success">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            @if(session('error'))
+                <div class="alert alert-danger">
+                    {{ session('error') }}
+                </div>
+            @endif
+
+            @yield('content')
+
+        </div>
+
     </div>
 
-</aside>
-
-
-<!-- NAVBAR -->
-<header class="fixed left-64 top-0 right-0 h-16 bg-white border-b flex justify-between items-center px-6 shadow-sm z-10">
-
-    <h1 class="text-lg font-semibold text-gray-700">
-        @yield('title', 'Dashboard')
-    </h1>
-
-    <div class="flex items-center gap-3">
-
-        <div class="text-right">
-            <p class="text-sm font-semibold text-gray-700">
-                {{ auth()->user()->username }}
-            </p>
-            <p class="text-xs text-gray-500">
-                {{ auth()->user()->nama }}
-            </p>
-        </div>
-
-        <div class="w-9 h-9 bg-indigo-500 text-white flex items-center justify-center rounded-full text-sm font-bold">
-            {{ strtoupper(substr(auth()->user()->username,0,1)) }}
-        </div>
-
-    </div>
-
-</header>
-
-
-<!-- CONTENT -->
-<main class="ml-64 mt-16 p-8 min-h-screen overflow-y-auto">
-
-    {{-- NOTIFIKASI --}}
-    @if(session('success'))
-        <div class="mb-6 bg-green-100 border border-green-300 text-green-800 px-4 py-3 rounded-lg">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    @if(session('error'))
-        <div class="mb-6 bg-red-100 border border-red-300 text-red-800 px-4 py-3 rounded-lg">
-            {{ session('error') }}
-        </div>
-    @endif
-
-    @yield('content')
-
-</main>
+</div>
 
 </body>
 </html>
